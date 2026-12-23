@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BURNPROOF — audit your AI bill before it audits you</title><link rel="stylesheet" href="styles.css"></head>
+<body><header><div class="brand">🔥 BURN<span>PROOF</span></div><div class="tag">Nebius AI Builder · Nemotron on Token Factory · Tavily grounding planned</div></header>
+<main>
+<section class="hero"><h1>10,000 runaway calls.<br>One missing budget guard.<br><em>Your card pays.</em></h1>
+<p>Paste the code that calls a paid model. BurnProof finds every unguarded paid call, simulates the furnace, then forges a patch and <b>re-scans its own patch</b> to prove the risk fell. No code leaves your browser in this demo.</p>
+<div class="stats"><div><b id="stRisk">—</b><span>risk score</span></div><div><b id="stPaid">—</b><span>paid calls</span></div><div><b id="stDay">$—</b><span>burn / day</span></div><div><b>0</b><span>keys needed</span></div></div></section>
+<section class="grid"><div class="card"><h2>1 · Feed the furnace</h2>
+<div class="row"><button data-sample="runaway">▶ Runaway agent</button><button data-sample="mixed">Mixed shop bot</button><button data-sample="safe">Guarded code</button></div>
+<textarea id="code" spellcheck="false" aria-label="code to audit"></textarea>
+<button id="scan" class="big">AUDIT THIS CODE →</button>
+<p class="honest">Deterministic scanner runs locally. The Nebius layer (server.py) adds a Nemotron explanation + Tavily price grounding when a Token Factory key is present — it can never change the score.</p></div>
+<div class="card"><h2>2 · Verdict</h2><div id="verdict" class="verdict">Waiting for code…</div><ul id="findings"></ul>
+<h3>Furnace simulator</h3>
+<label>Calls / minute <b id="cpmV">10</b><input id="cpm" type="range" min="1" max="120" value="10"></label>
+<label>Cost / call (USD, example price) <b id="costV">0.02</b><input id="cost" type="range" min="1" max="50" value="2"></label>
+<div id="burn" class="burn"></div></div></section>
+<section class="card"><h2>3 · Patch forge — then prove it</h2><pre id="patch">Run an audit first. The generated guard (budget cap · token cap · timeout · circuit breaker · backoff+jitter) appears here.</pre>
+<div class="row"><button id="rescan">Re-scan the patch</button><button id="copy">Copy patch</button><button id="report">Download audit report (.md)</button></div>
+<div id="proof" class="proof"></div></section>
+<section class="grid3">
+<div class="card"><h3>Refuse-first</h3><p>No paid call detected? BurnProof refuses a verdict instead of inventing risk. A model explanation can never override the deterministic score.</p></div>
+<div class="card"><h3>Why Nebius</h3><p>Core reasoning runs on NVIDIA Nemotron via Nebius Token Factory (server.py, direct API). Tavily grounds current model pricing. Open weights, open repo, MIT.</p></div>
+<div class="card"><h3>Who pays without it</h3><p>Indie agents, UMKM chatbots, and hackathon demos that loop overnight. One missing cap turns a $5 experiment into a four-figure morning.</p></div>
+</section></main><footer>BURNPROOF · built for Nebius AI Builder Hackathon · example prices labelled · demo mode deterministic &amp; keyless</footer>
+<script src="core.js"></script><script src="app.js"></script></body></html>

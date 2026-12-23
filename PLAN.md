@@ -1,0 +1,7 @@
+# BURNPROOF — The AI bill auditor that refuses to guess
+Arena: Nebius AI Builder Hackathon, $50.000 (20k/15k/10k + Best NVIDIA $5k), tutup 11 Mar 2027 12:00 PT.
+Hook angka: paste code, BurnProof finds every paid AI call with no budget guard and simulates 10,000 runaway calls before your card does.
+Produk: (1) scanner deterministik di browser: deteksi panggilan LLM berbayar (OpenAI/Anthropic/Gemini/Nebius/dll), loop tanpa cap, retry tanpa backoff, max_tokens hilang, kunci di kode; skor risiko per baris. (2) Furnace simulator: slider volume/harga -> uang terbakar per jam/hari/bulan, titik bangkrut. (3) Patch forge: hasilkan guardrail code (budget cap, circuit breaker, idempotency, timeout) sesuai stack terdeteksi, lalu re-scan patch membuktikan skor turun. (4) Lapisan Nebius: server/ Token Factory (Nemotron) menjelaskan temuan + Tavily grounding harga; tanpa kunci, mode deterministik berlabel jujur, tidak mengarang harga live.
+Guardrails: kode pengguna tidak meninggalkan browser di demo; model tidak boleh mengubah skor deterministik; harga contoh berlabel; menolak vonis bila tidak ada panggilan berbayar terdeteksi.
+Demo: 3 contoh sekali klik (runaway agent, aman, campuran) + paste sendiri. Galeri screenshot, GIF, video lokal; video YouTube publik = langkah Mad/parent (login).
+Kebutuhan Mad: join Nebius Builder Program (kredit $25 Token Factory) agar jalur Nebius terverifikasi live sebelum submit; verifikasi Indonesia di rules resmi saat submit.
